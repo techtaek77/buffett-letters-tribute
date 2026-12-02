@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버핏이 남긴 편지, 배당 계좌로 옮겨 읽기</title>
+<meta name="description" content="2026년 12월 1일 96세로 별세한 워런 버핏. 주주서한 원문 6구절과 코카콜라 배당 28년 계산을 트리노와 함께 배당 계좌 규칙으로 옮겨 읽습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f6f4ec; --card:#fffdf7; --ink:#24302a; --sub:#5d6a61; --line:#e0e3d6;
+  --accent:#4c7a5f; --accent-soft:#e3eee2; --rain:#4f6b85; --rain-soft:#e4ebf2;
+  --down:#b8473b; --down-soft:#f8e6e2; --ochre:#b07a22; --ochre-soft:#f6ecd6;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(60,70,50,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151a17; --card:#1e2420; --ink:#e7ece6; --sub:#a4ada5; --line:#323a34;
+    --accent:#86c4a0; --accent-soft:#213429; --rain:#93b2cf; --rain-soft:#1f2a35;
+    --down:#ef8a7e; --down-soft:#3a2522; --ochre:#e6b45a; --ochre-soft:#3a2f1a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151a17; --card:#1e2420; --ink:#e7ece6; --sub:#a4ada5; --line:#323a34;
+  --accent:#86c4a0; --accent-soft:#213429; --rain:#93b2cf; --rain-soft:#1f2a35;
+  --down:#ef8a7e; --down-soft:#3a2522; --ochre:#e6b45a; --ochre-soft:#3a2f1a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;color:var(--accent);letter-spacing:-.01em}
+.hero{padding:44px 0 20px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--rain);background:var(--rain-soft);padding:4px 12px;border-radius:999px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.25;letter-spacing:-.03em;margin:16px 0 14px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--sub);margin:0 0 22px}
+.art{margin:22px 0;border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.art img{display:block;width:100%;height:auto}
+.art figcaption{padding:12px 18px;font-size:15px;color:var(--sub)}
+.snap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--sub)}
+.down{color:var(--down)}
+.tiny{font-size:13px;color:var(--sub)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(23px,4.4vw,30px);letter-spacing:-.02em;line-height:1.35;margin:6px 0 12px}
+.num{font-size:13px;font-weight:800;color:var(--ochre);letter-spacing:.08em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin:16px 0}
+.warn{background:var(--down-soft)}
+.ochre{background:var(--ochre-soft)}
+.tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:700}
+tr:last-child td{border-bottom:0}
+.now td{background:var(--rain-soft);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{border-radius:14px;padding:14px;border:1px solid var(--line);background:var(--card)}
+.step b{display:block;font-size:20px}
+.step.on{border-color:var(--rain);box-shadow:0 0 0 2px var(--rain-soft)}
+/* simulator */
+.sim label{display:block;font-weight:600;margin:12px 0 4px}
+.sim input[type=range]{width:100%;accent-color:var(--accent)}
+.sim output{font-weight:800;color:var(--accent)}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;transition:width .25s}
+.bar .s{background:#5f8f72}.bar .q{background:#c08a2e}
+.result{font-size:16px;margin-top:10px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}
+.pill.no{background:var(--down-soft);color:var(--down)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+ul.check{list-style:none;padding:0;margin:10px 0}
+ul.check li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+ul.check input{accent-color:var(--accent);transform:scale(1.2);margin-right:8px}
+.score{font-weight:800;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--card)}
+summary{font-weight:700;cursor:pointer}
+footer{padding:30px 0 50px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+footer a,section a{color:var(--rain)}
+@media(max-width:700px){
+  .snap{grid-template-columns:repeat(2,1fr)}
+  .steps,.grid2{grid-template-columns:1fr}
+  .lead{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">배당노마드</span> <span class="tiny">· 트리노의 현금흐름 여행 노트</span></div></header>
+
+<main class="wrap">
+<div class="hero">
+  <span class="eyebrow">2026년 12월 2일 · 추모</span>
+  <h1>버핏이 남긴 편지,<br><em>배당 계좌로 옮겨 읽기</em></h1>
+  <p class="lead">버크셔 해서웨이는 2026년 12월 1일(미국 시간) 명예회장 워런 버핏이 96세로 평온하게 별세했다고 발표했습니다. 명언집 대신 그가 직접 서명한 주주서한 원문에서 여섯 문장을 골라, 배당 투자자의 계좌 규칙으로 옮겨 읽어 봅니다.</p>
+  <figure class="art"><img src="assets/01-tribute.webp" alt="해 질 녘 언덕길에서 트리노가 버킷햇을 벗어 가슴에 대고 노을을 바라보는 장면, 발치에 작은 들꽃 다발" width="1200" height="675"><figcaption>트리노도 오늘은 모자를 벗었습니다. 오마하의 현인, 편히 쉬시길.</figcaption></figure>
+  <div class="snap">
+    <div class="stat"><b>1930–2026</b><span>오마하 출생, 96세 별세</span></div>
+    <div class="stat"><b>6구절</b><span>주주서한 원문 대조 인용</span></div>
+    <div class="stat"><b>5.8% → 54.2%</b><span>코카콜라 원가 대비 배당 (1994→2022)</span></div>
+    <div class="stat"><b>704 대 80</b><span>2022년 연 현금, 코카콜라 대 채권 가정 (백만 달러)</span></div>
+  </div>
+  <div class="callout"><b>먼저 결론.</b> 버핏의 말을 원래 맥락대로 읽으면 배당 투자자에게는 네 가지 규칙이 남습니다. ① 첫해 배당률보다 배당이 자라는 기업을 본다 ② 보유 이유가 살아 있는 한 오래 간다 ③ 비용을 낮게 유지한다 ④ 썰물(나쁜 날)을 기준으로 빚과 레버리지를 잰다. 그리고 별세 소식은 매매 이유가 아닙니다.</div>
+</div>
+
+<section id="letters">
+  <span class="num">01 · 원문</span>
+  <h2>명언집이 아니라 주주서한에서 골랐습니다</h2>
+  <p>인터넷에 도는 버핏 명언 상당수는 출처가 흐릿합니다. "규칙 1, 돈을 잃지 마라"도 이번에 대조한 서한 원문에서는 확인하지 못해 뺐습니다. 아래 여섯 문장은 버크셔 홈페이지의 1986·1988·1989·2001·2008·2013년 서한 원문과 대조했습니다. 연도를 누르면 원문, 쓰인 맥락, 배당 계좌로 옮긴 뜻이 바뀝니다.</p>
+  <figure class="art"><img src="assets/02-letters.webp" alt="밤에 램프 아래 여행가방에 앉은 트리노가 낡은 편지 봉투를 펼쳐 읽고 옆에 편지 더미가 쌓여 있는 장면" width="1200" height="675" loading="lazy"><figcaption>수십 년 치 편지는 지금도 누구나 무료로 읽을 수 있습니다. 트리노는 오늘 밤 이걸로 충분합니다.</figcaption></figure>
+  <div class="card">
+    <div class="yr" role="group" aria-label="서한 연도 선택">
+      <button data-y="0" aria-pressed="true">1986</button><button data-y="1" aria-pressed="false">1988</button><button data-y="2" aria-pressed="false">1989</button><button data-y="3" aria-pressed="false">2001</button><button data-y="4" aria-pressed="false">2008</button><button data-y="5" aria-pressed="false">2013</button>
+    </div>
+    <p class="quote" id="qEn"></p>
+    <p class="ko" id="qKo"></p>
+    <p class="meta"><b>쓰인 맥락</b> · <span id="qCtx"></span></p>
+    <div class="callout ochre" style="margin-bottom:4px"><b>배당 계좌로 옮기면</b> · <span id="qAcc"></span></div>
+    <p class="tiny" id="qSrc"></p>
+  </div>
+</section>
+
+<section id="coke">
+  <span class="num">02 · 계산</span>
+  <h2>같은 13억 달러, 28년 뒤 배당은 8.8배 차이</h2>
+  <p>2022년 서한의 "비밀 소스" 단락. 버크셔는 1994년 8월 7년에 걸친 코카콜라 4억 주 매입을 마쳤고 총비용은 13억 달러였습니다. 그해 배당 7,500만 달러, 2022년 7억 400만 달러. 버핏은 배당이 "생일처럼 확실하게" 매년 늘었다고 썼습니다. 그러면서도 배당 증가 자체는 "대단하다고 하기엔 거리가 멀다"며 함께 따라온 주가 상승(2022년 말 지분 가치 250억 달러)을 더 중요하게 봤습니다.</p>
+  <p>비교 대상으로 그는 자신이 1990년대에 같은 크기의 <b>투자 실수</b>를 했다고 가정합니다. 가치가 13억 달러에 멈춘 투자, 예를 들어 우량 30년 만기 채권이었다면 2022년에도 연 8,000만 달러 정도를 그대로 받았을 거라는 겁니다. 출발선 숫자는 채권 쪽이 더 높습니다.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>원금 13억 달러</th><th>1994년 연 현금</th><th>1994년 원가 대비</th><th>2022년 연 현금</th><th>2022년 원가 대비</th></tr></thead>
+    <tbody>
+      <tr><td>코카콜라 (실제)</td><td>7,500만 달러</td><td>5.8%</td><td>7억 400만 달러</td><td><b>54.2%</b></td></tr>
+      <tr><td>30년 우량채 (버핏의 가정)</td><td>약 8,000만 달러</td><td>약 6.2%</td><td>약 8,000만 달러</td><td>약 6.2%</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="art"><img src="assets/03-tree-and-stone.webp" alt="들판의 화분 두 개 중 왼쪽은 열매 달린 나무로 자랐고 오른쪽은 처음 그대로인 돌이며 트리노가 물뿌리개를 들고 나무를 올려다보는 장면" width="1200" height="675" loading="lazy"><figcaption>출발선에선 돌 화분 쪽 숫자가 더 컸습니다. 28년 물을 주고 나니 이야기가 달라졌죠.</figcaption></figure>
+
+  <div class="card sim">
+    <b>연도를 옮겨 보기 · 1,000만 원 가상 환산</b>
+    <p class="memo">코카콜라 배당을 1994년과 2022년 두 점 사이 연 8.3%로 매끈하게 폈다고 가정한 그림입니다. 실제 연도별 경로는 서한에 없습니다. 세후는 국내 일반계좌 15.4%를 두 줄에 똑같이 가정했고 환율·주가 변동은 뺐습니다.</p>
+    <label for="yr">보유 연수: <output id="yrOut">28</output>년 (1994년 + <span id="yrPlus">28</span>)</label>
+    <input type="range" id="yr" min="0" max="28" value="28" step="1">
+    <svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-label="1994년부터 2022년까지 코카콜라 배당과 고정 채권 이자의 연 현금 비교 그래프"></svg>
+    <div class="legend"><span><i style="background:#5f8f72"></i>자라는 배당 (시작 5.8%)</span><span><i style="background:#c08a2e"></i>고정 이자 (6.2%)</span></div>
+    <p class="result" id="res"></p>
+  </div>
+  <p>버핏은 이 숫자 뒤에 이렇게 적었습니다. 꽃이 피어날수록 잡초의 존재감은 시들고, 시간이 지나면 몇 개의 승자만으로 놀라운 일이 일어난다. 그리고 한 문장을 덧붙였습니다. <b>"일찍 시작해서 90대까지 사는 것도 도움이 된다."</b> 그는 실제로 그렇게 했습니다.</p>
+</section>
+
+<section id="tide">
+  <span class="num">03 · 썰물</span>
+  <h2>썰물이 와야 누가 맨몸인지 보인다</h2>
+  <figure class="art"><img src="assets/04-low-tide.webp" alt="물이 멀리 빠진 갯벌 해변에서 트리노가 구명 튜브를 메고 배낭 끈을 조인 채 바다를 바라보는 장면" width="1200" height="675" loading="lazy"><figcaption>물이 빠진 뒤에 튜브를 찾으면 늦습니다. 트리노는 미리 메고 나왔습니다.</figcaption></figure>
+  <p>2001년 서한에서 이 문장은 재보험 이야기 끝에 나옵니다. 보험사는 사슬에 엮인 모든 참여자를 아주 나쁜 경제 상황에 큰 재해가 겹친 날로 시험해 봐야 한다는 설명이죠. 원래 뜻은 "나쁜 날 기준으로 미리 재라"입니다. 배당 계좌에서는 신용·대출로 산 주식, 레버리지 ETF 비중, 원금을 깎아 지급하는 고분배 상품이 썰물 때 드러나기 쉬운 자리입니다.</p>
+  <div class="grid2">
+    <div class="card"><b>버핏의 10%</b><p class="memo" style="margin:6px 0 0">2013년 서한, 아내를 위한 신탁 수탁자에게 남긴 조언. 현금의 10%는 단기 국채, 90%는 초저비용 S&amp;P 500 인덱스 펀드. 10%는 흔들리지 않는 <b>안전판</b>입니다.</p></div>
+    <div class="card"><b>필자의 10%</b><p class="memo" style="margin:6px 0 0">SCHD·QLD 6대 4와 따로 둔 10% 울타리(10월 글에서 비율만 공개). 이 10%는 "지금이 기회" 같은 충동을 가두는 <b>투기 울타리</b>라 성격이 정반대입니다. 생활비 우산은 11월 글에서 1~2년 치를 주식 밖에 두는 규칙으로 따로 적었습니다.</p></div>
+  </div>
+  <p class="tiny">버핏의 90대 10은 레버리지 배분을 허락하는 문장이 아닙니다.</p>
+</section>
+
+<section id="check">
+  <span class="num">04 · 행동</span>
+  <h2>오늘 내 배당 계좌에 던질 질문 4개</h2>
+  <p>추모의 날에 할 일이 매매일 필요는 없습니다. 버핏의 별세는 슬픈 소식이지만 보유 상품의 배당 현금흐름을 바꾸는 사건은 아닙니다. 대신 그의 편지로 계좌를 한 번 점검해 보세요.</p>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> <b>첫해 배당률로만 고르지 않았다.</b> 담은 상품의 최근 5~10년 배당 성장 기록을 확인했다.</label></li>
+    <li><label><input type="checkbox"> <b>보유 이유를 한 줄로 적을 수 있다.</b> 그 이유가 지금도 살아 있다면 가격 때문에 팔지 않는다.</label></li>
+    <li><label><input type="checkbox"> <b>비용을 안다.</b> 상품별 총보수와 매매 수수료가 받는 분배금에서 얼마를 먼저 떼어 가는지 계산했다.</label></li>
+    <li><label><input type="checkbox"> <b>썰물이 와도 버틴다.</b> 빚으로 산 주식·레버리지 비중을 나쁜 날 기준으로 쟀고, 1~2년 생활비 안전판이 따로 있다.</label></li>
+  </ul>
+  <p>체크 <span class="score" id="score">0</span> / 4 · <span id="verdict">하나씩 눌러 보세요.</span></p>
+</section>
+
+<section id="limits">
+  <span class="num">05 · 한계</span>
+  <h2>이 해석이 맞지 않는 경우</h2>
+  <p>코카콜라 계산은 사후에 고른 성공 사례입니다. 버핏 자신도 2022년 서한에서 버크셔의 만족스러운 성과는 약 열두 번의 정말 좋은 결정, 대략 5년에 한 번꼴의 결정에서 나왔다고 썼습니다. 배당을 28년간 매년 올릴 기업을 미리 골라내기는 어렵기 때문에, 개인 투자자에게는 여러 기업을 묶은 배당성장 ETF가 현실적인 대안이 됩니다. 은퇴 직후처럼 당장 높은 현금이 필요하다면 첫해 배당률이 더 중요할 수 있습니다. 이 규칙들은 아직 시간이 남은 계좌에 더 잘 맞습니다.</p>
+  <p>버크셔는 그를 기억하는 글과 영상을 <b>rememberingwarren@brka.com</b>으로 받는다고 밝혔습니다. 하워드 버핏 의장은 "버크셔와 세상은 많은 이에게 큰 의미였던 사람을 잃었다"고 말했습니다. 숫자는 정확했고, 실수는 숨기지 않았고, 농담은 끝까지 놓지 않았던 사람. 편히 쉬시길.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>블로그 글</b> · <a href="https://www.dividend-nomad.com/2026/12/6_01556949856.html">워런 버핏 별세, 주주서한에 남긴 말 6가지를 배당 계좌에 옮겨 적다</a></p>
+  <p><b>공식 출처</b> · <a href="https://www.berkshirehathaway.com/news/dec0126.pdf">Berkshire Hathaway 별세 발표 (2026-12-01)</a> · <a href="https://www.cbsnews.com/news/warren-buffett-berkshire-hathaway-dies-age-96/">CBS News (2026-12-01)</a> · 주주서한 <a href="https://www.berkshirehathaway.com/letters/1986.html">1986</a> · <a href="https://www.berkshirehathaway.com/letters/1988.html">1988</a> · <a href="https://www.berkshirehathaway.com/letters/1989.html">1989</a> · <a href="https://www.berkshirehathaway.com/letters/2001pdf.pdf">2001</a> · <a href="https://www.berkshirehathaway.com/letters/2008ltr.pdf">2008</a> · <a href="https://www.berkshirehathaway.com/letters/2013ltr.pdf">2013</a> · <a href="https://www.berkshirehathaway.com/letters/2022ltr.pdf">2022</a></p>
+  <p>투자 권유가 아닙니다. 1,000만 원 환산과 그래프는 가상 예시이며 환율·주가 변동을 반영하지 않았고 세후는 국내 일반계좌 15.4% 동일 가정입니다. 필자의 비율은 개인 규칙의 예시입니다. 인용 번역은 필자, 원문은 버크셔 공식 서한. 트리노 그림은 배당노마드 캐릭터 기준 이미지를 바탕으로 AI로 생성했습니다. Claude(Anthropic)의 도움을 받아 작성했습니다. 글·삽화 CC BY-NC-ND 4.0 (인용된 서한 원문과 외부 자료는 각 권리자에게 있음).</p>
+</div></footer>
+
+<script>
+(function(){
+  var Q=[
+    {en:'"we simply attempt to be fearful when others are greedy and to be greedy only when others are fearful."',ko:'남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때만 탐욕스러워지려 할 뿐이다.',ctx:'탐욕과 공포라는 두 전염병이 언제 올지 예측하지 않겠다고 먼저 고백한 뒤 나온 문장. "폭락하면 사라"보다 "타이밍은 모른다"에 가깝다.',acc:'하락장에서 감으로 크게 사기보다, 정해 둔 적립과 비율 규칙을 날씨와 상관없이 지킨다.',src:'1986 주주서한'},
+    {en:'"our favorite holding period is forever."',ko:'가장 좋아하는 보유 기간은 영원이다.',ctx:'코카콜라·프레디맥을 사들이던 해. 바로 뒤에 "꽃을 꺾고 잡초에 물 주기"라는 피터 린치의 비유가 이어진다.',acc:'많이 오른 배당성장 상품은 팔고 분배금이 줄어든 상품엔 계속 물을 주는 일을 경계한다. 보유 이유가 살아 있으면 판다는 선택지를 뒤로 미룬다.',src:'1988 주주서한'},
+    {en:'"It\u2019s far better to buy a wonderful company at a fair price than a fair company at a wonderful price."',ko:'적당한 회사를 훌륭한 가격에 사는 것보다 훌륭한 회사를 적당한 가격에 사는 편이 훨씬 낫다.',ctx:'"처음 25년의 실수" 회고. 바로 뒤에 "찰리는 이걸 일찍 알았고, 나는 느린 학생이었다"고 덧붙였다.',acc:'배당률 순위표 대신 배당을 해마다 늘려 온 기록과 그걸 받칠 이익의 체력을 먼저 본다. 높은 배당률이 곧 "훌륭한 가격"의 함정일 수 있다.',src:'1989 주주서한'},
+    {en:'"you only find out who is swimming naked when the tide goes out."',ko:'썰물이 빠져야 누가 벌거벗고 수영했는지 알 수 있다.',ctx:'재보험 사슬의 모든 참여자를 아주 나쁜 경제 상황과 큰 재해가 겹친 날로 시험해야 한다는 스트레스 테스트 설명 끝.',acc:'빚으로 산 주식, 레버리지 비중, 원금을 깎아 지급하는 고분배 상품을 나쁜 날 기준으로 잰다.',src:'2001 주주서한'},
+    {en:'"Price is what you pay; value is what you get."',ko:'가격은 당신이 내는 것이고, 가치는 당신이 얻는 것이다.',ctx:'금융위기로 보유 주식이 크게 떨어진 해. 스승 벤저민 그레이엄에게 배운 말을 인용하며 "양말이든 주식이든 좋은 물건이 할인할 때 사는 게 좋다"고 덧붙였다.',acc:'가격 하락과 배당 삭감을 구분한다. 주가가 빠져도 배당이 유지·성장하면 현금흐름은 그대로이고, 분배금이 줄었다면 그쪽이 진짜 경고다.',src:'2008 주주서한 (벤저민 그레이엄 인용)'},
+    {en:'"Put 10% of the cash in short-term government bonds and 90% in a very low-cost S&P 500 index fund."',ko:'현금의 10%는 단기 국채에, 90%는 비용이 아주 낮은 S&P 500 인덱스 펀드에 넣어라.',ctx:'아내를 위한 신탁 수탁자에게 남긴 유언 속 조언. 일반 투자자에게 권하는 내용이 자기 유언과 사실상 같다고 밝혔다.',acc:'종목 이름보다 구조를 가져온다. 비용을 낮게 유지하고, 흔들리지 않을 안전판을 주식과 분리해 둔다.',src:'2013 주주서한'}
+  ];
+  var btns=document.querySelectorAll('[data-y]');
+  function show(i){var q=Q[i];
+    document.getElementById('qEn').textContent=q.en;document.getElementById('qKo').textContent=q.ko;
+    document.getElementById('qCtx').textContent=q.ctx;document.getElementById('qAcc').textContent=q.acc;
+    document.getElementById('qSrc').textContent='출처 · '+q.src+' (버크셔 해서웨이 공식 사이트)';
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.y==i?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.y);});});
+  show(0);
+
+  var g=Math.pow(704/75,1/28), c0=1000*75/1300, b0=1000*80/1300, T=0.846;
+  var svg=document.getElementById('chart'), yr=document.getElementById('yr');
+  var W=640,H=260,L=48,R=12,Tp=14,B=34, max=560;
+  function x(n){return L+(W-L-R)*n/28;} function y(v){return Tp+(H-Tp-B)*(1-v/max);}
+  function won(v){return (Math.round(v*10)/10).toFixed(1)+'만 원';}
+  function draw(n){
+    var s='';
+    [0,100,200,300,400,500].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="currentColor" fill-opacity=".6">'+v+'</text>';});
+    [0,7,14,21,28].forEach(function(k){s+='<text x="'+x(k)+'" y="'+(H-12)+'" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity=".6">'+(1994+k)+'</text>';});
+    var p='';for(var k=0;k<=28;k++){p+=(k?'L':'M')+x(k).toFixed(1)+' '+y(c0*Math.pow(g,k)).toFixed(1);}
+    s+='<path d="'+p+'" fill="none" stroke="#5f8f72" stroke-width="3" stroke-opacity=".35"/>';
+    var p2='';for(var k2=0;k2<=n;k2++){p2+=(k2?'L':'M')+x(k2).toFixed(1)+' '+y(c0*Math.pow(g,k2)).toFixed(1);}
+    s+='<path d="'+p2+'" fill="none" stroke="#5f8f72" stroke-width="3.5"/>';
+    s+='<line x1="'+x(0)+'" x2="'+x(28)+'" y1="'+y(b0)+'" y2="'+y(b0)+'" stroke="#c08a2e" stroke-width="3"/>';
+    s+='<line x1="'+x(n)+'" x2="'+x(n)+'" y1="'+Tp+'" y2="'+(H-B)+'" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".5"/>';
+    s+='<circle cx="'+x(n)+'" cy="'+y(c0*Math.pow(g,n))+'" r="5" fill="#5f8f72"/><circle cx="'+x(n)+'" cy="'+y(b0)+'" r="5" fill="#c08a2e"/>';
+    s+='<text x="'+(L+4)+'" y="'+(Tp+10)+'" font-size="11" fill="currentColor" fill-opacity=".6">연 현금 (만 원, 세전)</text>';
+    svg.innerHTML=s;
+    var c=c0*Math.pow(g,n), ratio=c/b0;
+    document.getElementById('yrOut').textContent=n;document.getElementById('yrPlus').textContent=n;
+    document.getElementById('res').innerHTML=(1994+n)+'년 연 현금 · 자라는 배당 <b>'+won(c)+'</b> (세후 '+won(c*T)+') · 고정 이자 <b>'+won(b0)+'</b> (세후 '+won(b0*T)+'). '+(ratio<1?'아직 고정 이자가 더 많습니다.':'자라는 배당이 <b>'+ratio.toFixed(1)+'배</b>.')+(n===28?' 실제 서한 숫자(704 대 80)와 같은 지점입니다.':'');
+  }
+  yr.addEventListener('input',function(){draw(+yr.value);});draw(28);
+
+  var boxes=document.querySelectorAll('#checklist input');
+  function sc(){var n=0;boxes.forEach(function(b){if(b.checked)n++;});
+    document.getElementById('score').textContent=n;
+    document.getElementById('verdict').textContent=n===4?'버핏의 편지 네 장을 다 통과했습니다. 오늘은 앱을 닫아도 됩니다.':n>=2?'절반 넘게 준비됨. 빈칸 하나만 이번 주에 채워 보세요.':'썰물(4번)부터 챙기세요. 나머지는 그다음입니다.';}
+  boxes.forEach(function(b){b.addEventListener('change',sc);});
+})();
+</script>
+</body>
+</html>
